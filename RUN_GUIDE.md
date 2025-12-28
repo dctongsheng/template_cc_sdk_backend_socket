@@ -11,11 +11,14 @@ backend/
 ├── session.py              # 会话管理
 ├── chat_store.py           # 内存存储
 ├── models.py               # Pydantic 数据模型
-├── client/                 # React 前端
-│   ├── App.tsx            # 主应用组件
-│   ├── components/        # React 组件
-│   ├── index.html         # HTML 入口
-│   └── vite.config.ts     # Vite 配置
+├── front/                  # 前端目录
+│   ├── client/            # React 前端代码
+│   │   ├── App.tsx        # 主应用组件
+│   │   ├── components/    # React 组件
+│   │   └── index.html     # HTML 入口
+│   ├── vite.config.ts     # Vite 配置
+│   ├── package.json       # Node 依赖配置
+│   └── ...                # 其他前端配置文件
 ├── .env                    # 环境变量配置
 └── pyproject.toml          # Python 依赖配置
 ```
@@ -59,7 +62,7 @@ uv sync
 
 **前端依赖**（已安装）：
 ```bash
-cd client
+cd front/client
 npm install
 ```
 
@@ -75,7 +78,7 @@ uv run uvicorn main:app --reload --host 0.0.0.0 --port 3001
 
 **启动前端**（新终端窗口）：
 ```bash
-cd backend
+cd backend/front
 npx vite --port 5175
 ```
 
@@ -91,7 +94,7 @@ uv run uvicorn main:app --reload --host 0.0.0.0 --port 3001 &
 BACKEND_PID=$!
 
 # 启动前端
-npx vite --port 5175 &
+cd front && npx vite --port 5175 &
 FRONTEND_PID=$!
 
 echo "后端 PID: $BACKEND_PID"
@@ -343,11 +346,11 @@ Vite 默认支持热更新，修改前端代码后会自动刷新浏览器。
 ### 构建前端
 
 ```bash
-cd client
+cd front/client
 npm run build
 ```
 
-构建产物在 `client/dist/` 目录。
+构建产物在 `front/dist/` 目录。
 
 ### 使用 Docker
 
@@ -369,7 +372,7 @@ COPY .venv/ .venv/
 COPY *.py .
 
 # 复制前端构建产物
-COPY client/dist/ ./client/dist/
+COPY front/dist/ ./front/dist/
 
 # 暴露端口
 EXPOSE 3001

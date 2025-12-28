@@ -30,8 +30,8 @@ app = FastAPI(title="Claude Chat Backend")
 BASE_DIR = Path(__file__).parent
 
 # 挂载静态文件目录（用于 JS/CSS 等资源）
-if (BASE_DIR / "client").exists():
-    app.mount("/client", StaticFiles(directory=str(BASE_DIR / "client")), name="client")
+if (BASE_DIR / "front" / "client").exists():
+    app.mount("/client", StaticFiles(directory=str(BASE_DIR / "front" / "client")), name="client")
 
 # CORS 中间件
 app.add_middleware(
@@ -64,7 +64,7 @@ class CreateChatRequest(BaseModel):
 @app.get("/")
 async def read_root():
     """服务 index.html"""
-    index_path = BASE_DIR / "client" / "index.html"
+    index_path = BASE_DIR / "front" / "client" / "index.html"
     if index_path.exists():
         return FileResponse(index_path)
     return {"message": "Claude Chat Backend API"}
